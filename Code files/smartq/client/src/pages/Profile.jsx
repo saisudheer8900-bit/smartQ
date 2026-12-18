@@ -40,7 +40,7 @@ const Profile = () => {
         fd.append('avatar', avatarFile);
       }
       await api.put('/auth/profile', fd, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+        headers: { 'Content-Type': undefined }
       });
       await refreshProfile();
       setForm((prev) => ({ ...prev, password: '' }));
@@ -158,7 +158,7 @@ const Profile = () => {
               type="password"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              placeholder="••••••••"
+              placeholder="Enter new password"
             />
 
             <div className="pt-2 flex justify-end">

@@ -73,7 +73,7 @@ export const AuthProvider = ({ children }) => {
   const registerHospital = async (formData) => {
     try {
       const response = await api.post('/auth/register-hospital', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+        headers: { 'Content-Type': undefined }
       });
       const { token, ...userData } = response.data.data;
 
